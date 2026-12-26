@@ -3,7 +3,7 @@
 
 [![Test](https://github.com/jewzaam/metrics-utility/workflows/Test/badge.svg)](https://github.com/jewzaam/metrics-utility/actions/workflows/test.yml)
 [![Coverage](https://github.com/jewzaam/metrics-utility/workflows/Coverage%20Check/badge.svg)](https://github.com/jewzaam/metrics-utility/actions/workflows/coverage.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.7+](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
 A simple Prometheus metrics utility library for Python. This library provides a clean, Pythonic interface for creating and managing Prometheus metrics with automatic label enrichment and file watching capabilities.
@@ -26,7 +26,7 @@ make release
 ### Use in Other Projects
 Add to `requirements.txt`:
 ```txt
-metrics-utility @ git+https://github.com/jewzaam/metrics-utility.git@v0.1.0
+metrics-utility @ git+https://github.com/jewzaam/metrics-utility.git@v0.1.1
 ```
 
 ```python
