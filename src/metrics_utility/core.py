@@ -168,9 +168,9 @@ def set(name: str, value: float | None, labelDict: dict[str, str]) -> None:
     debug(f"metrics_utility.set({name}, {value}, {labelDict})")
     if len(labelDict.keys()) > 0:
         if value is not None:
-            gauge.labels(*sorted_values(labelDict)).set(value)
+            gauge.labels(*(sorted_values(labelDict) or [])).set(value)
         else:
-            gauge.remove(*sorted_values(labelDict))
+            gauge.remove(*(sorted_values(labelDict) or []))
     else:
         # cannot clear value if there is no label, just let the error propogate up
         gauge.set(value)
@@ -183,9 +183,9 @@ def add(name: str, value: float | None, labelDict: dict[str, str]) -> None:
     debug(f"metrics_utility.add({name}, {value}, {labelDict})")
     if len(labelDict.keys()) > 0:
         if value is not None:
-            gauge.labels(*sorted_values(labelDict)).inc(value)
+            gauge.labels(*(sorted_values(labelDict) or [])).inc(value)
         else:
-            gauge.remove(*sorted_values(labelDict))
+            gauge.remove(*(sorted_values(labelDict) or []))
     else:
         gauge.inc(value)
 
@@ -196,7 +196,7 @@ def inc(name: str, labelDict: dict[str, str]) -> None:
     counter = getCounter(name, "", sorted_keys(labelDict))
     debug(f"metrics_utility.inc({name}, {labelDict})")
     if len(labelDict.keys()) > 0:
-        counter.labels(*sorted_values(labelDict)).inc()
+        counter.labels(*(sorted_values(labelDict) or [])).inc()
     else:
         counter.inc()
 
@@ -208,7 +208,7 @@ def dec(name: str, labelDict: dict[str, str]) -> None:
     gauge = getGauge(name, "", sorted_keys(labelDict))
     debug(f"metrics_utility.dec({name}, {labelDict})")
     if len(labelDict.keys()) > 0:
-        gauge.labels(*sorted_values(labelDict)).dec()
+        gauge.labels(*(sorted_values(labelDict) or [])).dec()
     else:
         gauge.dec()
 
